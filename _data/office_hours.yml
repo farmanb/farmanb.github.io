@@ -1,4 +1,11 @@
 ---
+- year: 2027
+  semester: 'Winter'
+  times:
+    - day: 'Tuesday/Thursday'
+      hours:
+        - '10:00 AM - 11:30 AM'
+  location: 'Nethken Hall, Room 235'
 - year: 2026
   semester: 'Fall'
   times:
