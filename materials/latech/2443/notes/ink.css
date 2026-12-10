@@ -72,8 +72,10 @@ td.span { text-align: left; background: #f7f7f7; font-style: italic; }
 /* Sage cells */
 .cell { margin: 14px 0; }
 .cell .cap { margin: 0 0 6px; font-size: 18px; color: #333; }
-.sagecell .CodeMirror { font-size: 17px; height: auto; }
-.sagecell .CodeMirror-scroll { max-height: none; }
+/* Sage Cell adds its own stylesheet after this one, so these need !important. */
+.sagecell .CodeMirror { font-size: 17px !important; height: auto !important; }
+/* Show the whole program: no inner scrolling. */
+.sagecell .CodeMirror-scroll { max-height: none !important; }
 .sagecell_output { font-size: 17px; }
 /* The editor's default line-number grey (#999) fails WCAG AA contrast. */
 .sagecell .CodeMirror-linenumber { color: #595959 !important; }
