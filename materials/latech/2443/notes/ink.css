@@ -12,7 +12,8 @@ body {
 h1 { font-size: 30px; margin-bottom: 4px; }
 h2 { font-size: 26px; margin-top: 56px; border-bottom: 1px solid #999; }
 h3 { font-size: 21px; margin-top: 36px; }
-nav a { margin-right: 18px; }
+nav a { margin-right: 18px; display: inline-block; }
+nav a.sub { font-size: 17px; }
 .lede { color: #444; font-size: 17px; margin-top: 0; }
 
 /* Boxed statements from the textbook */
@@ -55,13 +56,18 @@ table {
 }
 th, td { border: 1px solid #999; padding: 4px 12px; text-align: center; }
 th { background: #f1f1f1; }
+table.plain th, table.plain td { border: 0; text-align: left; padding: 6px 14px; }
+td.span { text-align: left; background: #f7f7f7; font-style: italic; }
 
 /* Examples */
 .statement { margin: 32px 0 8px; }
 .statement p, .remark p, .para p { margin: 0 0 10px; }
 .statement .label { font: bold 19px Helvetica, Arial, sans-serif; color: #1f5fa8; margin-right: 8px; }
-.fig { margin: 12px auto; text-align: center; }
-.fig img { max-width: 420px; width: 60%; height: auto; }
+.fig { margin: 18px 0; }
+.fig-row { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-end; gap: 16px; }
+.fig-unit { flex-grow: 0; flex-shrink: 1; min-width: min(240px, 100%); }
+.fig img { max-width: 100%; height: auto; min-width: min(220px, 100%); }
+.figcap { font-size: 17px; color: #333; margin: 8px auto 0; max-width: 46em; }
 
 /* Sage cells */
 .cell { margin: 14px 0; }

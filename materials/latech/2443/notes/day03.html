@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Math 2443, Day 03</title>
+  <title>Math 2443 Notes, Day 03</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="ink.css">
   <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
@@ -23,14 +23,14 @@
       renderMathInElement(document.body, {
         delimiters: [
           { left: '\\(', right: '\\)', display: false },
-          { left: '\\[', right: '\\]', display: true }
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
         ],
-        // The macros from style.sty that the notes use.
+        // The macros from style.sty and the day's preamble.
         macros: {
-          '\\R': '\\mathbb{R}',
-          '\\zero': '\\mathbf{0}',
-          '\\dif': '\\mathop{}\\!d',
-          '\\abs': '\\left|#1\\right|'
+          "\\R": "\\mathbb{R}",
+          "\\abs": "\\left|#1\\right|",
+          "\\zero": "\\mathbf{0}"
         },
         ignoredClasses: ['sage', 'sagecell']
       });
@@ -41,41 +41,32 @@
 
 <header>
   <h1>Math 2443 Notes, Day 03</h1>
-  <p class="lede">
-    December 10, 2026.
-    Every Sage cell can be edited: press Evaluate (or Shift+Enter) to run it, and reload the page to restore the original code.
-  </p>
+  <p class="lede">December 10, 2026. Every Sage cell can be edited: press Evaluate (or Shift+Enter) to run it, and reload the page to restore the original code.</p>
 </header>
 <nav>
-  <a href="#s147-maximum-and-minimum-values">14.7 Maximum and Minimum Values</a>
-  <a href="#s147-absolute-maximum-and-minimum-values">14.7 Absolute maximum and minimum values</a>
-  <a href="#s148-lagrange-multipliers">14.8 Lagrange Multipliers</a>
-  <a href="#s148-two-constraints">14.8 Two constraints</a>
+  <a href="#h1">14.7 Maximum and Minimum Values</a>
+  <a href="#h2" class="sub">Absolute maximum and minimum values</a>
+  <a href="#h3">14.8 Lagrange Multipliers</a>
+  <a href="#h4" class="sub">Two constraints</a>
 </nav>
 
 <!-- ============================================================ -->
-<h2 id="s147-maximum-and-minimum-values">14.7 Maximum and Minimum Values</h2>
+<h2 id="h1">14.7 Maximum and Minimum Values</h2>
 <div class="box" id="st-14-7-1">
   <p><span class="name">Definition 14.7.1</span><span class="title">(Local extrema)</span> Let \(f\) be a function of two variables.</p>
-  <ul>
-<li>\(f\) has a <em>local maximum</em> at \((a,b)\) if \(f(x,y)\le f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local maximum value</em>.</li>
-<li>\(f\) has a <em>local minimum</em> at \((a,b)\) if \(f(x,y)\ge f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local minimum value</em>.</li>
-</ul>
+  <ul><li>\(f\) has a <em>local maximum</em> at \((a,b)\) if \(f(x,y)\le f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local maximum value</em>.</li><li>\(f\) has a <em>local minimum</em> at \((a,b)\) if \(f(x,y)\ge f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local minimum value</em>.</li></ul>
 </div>
-<div class="pad short" id="st-14-7-1-pad"></div>
 <div class="box" id="st-14-7-2">
   <p><span class="name">Theorem 14.7.2</span><span class="title">(Fermat's Theorem, two variables)</span> If \(f\) has a local maximum or local minimum at \((a,b)\), and the first-order partial derivatives of \(f\) exist at \((a,b)\), then
   \[f_x(a,b)=0 \quad\text{and}\quad f_y(a,b)=0,\]
   that is, \(\nabla f(a,b)=\zero\).</p>
 </div>
-<div class="pad short" id="st-14-7-2-pad"></div>
 <div class="remark" id="r1">
   <p><span class="label">Remark.</span> Geometrically: at a local extremum the tangent plane, if it exists, is horizontal. The theorem is the reason we look for extrema only at critical points.</p>
 </div>
 <div class="box" id="st-14-7-3">
   <p><span class="name">Definition 14.7.3</span><span class="title">(Critical point)</span> A point \((a,b)\) in the domain of \(f\) is a <em>critical point</em> (or <em>stationary point</em>) of \(f\) if either \(f_x(a,b)=0\) and \(f_y(a,b)=0\), or at least one of these partial derivatives does not exist at \((a,b)\).</p>
 </div>
-<div class="pad short" id="st-14-7-3-pad"></div>
 <div class="para" id="p1">
   <p>Thus every local extremum occurs at a critical point, but not every critical point is an extremum. A critical point that is neither a local maximum nor a local minimum is a <em>saddle point</em>: near it, \(f\) takes values both larger and smaller than \(f(a,b)\).</p>
 </div>
@@ -127,13 +118,8 @@ show(S + T + P + Cx + Cy)
 <div class="box" id="st-14-7-6">
   <p><span class="name">Theorem 14.7.6</span><span class="title">(Second Derivatives Test)</span> Suppose the second-order partial derivatives of \(f\) are continuous on a disk centered at \((a,b)\), and \(f_x(a,b)=f_y(a,b)=0\). Put
   \[D=D(a,b)=f_{xx}(a,b)\,f_{yy}(a,b)-\bigl[f_{xy}(a,b)\bigr]^2=\begin{vmatrix} f_{xx}&amp;f_{xy}\\ f_{yx}&amp;f_{yy}\end{vmatrix}.\]</p>
-  <ol type="a">
-<li>If \(D&gt;0\) and \(f_{xx}(a,b)&gt;0\), then \(f(a,b)\) is a local minimum.</li>
-<li>If \(D&gt;0\) and \(f_{xx}(a,b)&lt;0\), then \(f(a,b)\) is a local maximum.</li>
-<li>If \(D&lt;0\), then \((a,b)\) is a saddle point.</li>
-</ol>
+  <ol type="a"><li>If \(D&gt;0\) and \(f_{xx}(a,b)&gt;0\), then \(f(a,b)\) is a local minimum.</li><li>If \(D&gt;0\) and \(f_{xx}(a,b)&lt;0\), then \(f(a,b)\) is a local maximum.</li><li>If \(D&lt;0\), then \((a,b)\) is a saddle point.</li></ol>
 </div>
-<div class="pad short" id="st-14-7-6-pad"></div>
 <div class="remark" id="r2">
   <p><span class="label">Remark.</span> If \(D=0\) the test gives no information. For instance \(x^4+y^4\), \(-x^4-y^4\) and \(x^4-y^4\) all have \(D(0,0)=0\), and the origin is a minimum, a maximum and a saddle point respectively. When \(D&gt;0\), \(f_{xx}\) and \(f_{yy}\) have the same sign, so either may be used in (a) and (b).</p>
 </div>
@@ -165,11 +151,7 @@ show(S + P)
   The critical points are \((0,0)\), \((1,1)\), \((-1,-1)\).</p>
   <p>Second derivatives: \(f_{xx}=12x^2\), \(f_{xy}=-4\), \(f_{yy}=12y^2\), so
   \[D(x,y)=144x^2y^2-16.\]</p>
-  <ul>
-<li>At \((0,0)\): \(D=-16&lt;0\), a saddle point (and \(f(0,0)=1\)).</li>
-<li>At \((1,1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(1,1)=-1\).</li>
-<li>At \((-1,-1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(-1,-1)=-1\).</li>
-</ul>
+  <ul><li>At \((0,0)\): \(D=-16&lt;0\), a saddle point (and \(f(0,0)=1\)).</li><li>At \((1,1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(1,1)=-1\).</li><li>At \((-1,-1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(-1,-1)=-1\).</li></ul>
 </details>
 <div class="cell" id="ex-14-7-7-c2">
   <p class="cap">The level curves. The curve \(f=1\) through the saddle point is drawn in red.</p>
@@ -283,48 +265,34 @@ show(C + points(crit, color='red', size=50, zorder=5), aspect_ratio=1, figsize=8
   \[V_x=\frac{y^2(12-2xy-x^2)}{2(x+y)^2},\qquad V_y=\frac{x^2(12-2xy-y^2)}{2(x+y)^2}.\]
   Since \(x,y&gt;0\), \(V_x=V_y=0\) requires \(12-2xy-x^2=0=12-2xy-y^2\). Subtracting, \(x^2=y^2\), so \(x=y\) (both positive). Then \(12-3x^2=0\) gives \(x=y=2\), and \(z=\tfrac{12-4}{8}=1\). Physically a maximum must exist and occur at a critical point, so the maximum volume is \(V=2\cdot2\cdot1=4\ \mathrm{m}^3\).</p>
 </details>
-
-<!-- ============================================================ -->
-<h2 id="s147-absolute-maximum-and-minimum-values">14.7 Absolute maximum and minimum values</h2>
+<h3 id="h2">Absolute maximum and minimum values</h3>
 <div class="box" id="st-14-7-11">
   <p><span class="name">Definition 14.7.11</span><span class="title">(Absolute extrema)</span> Let \(f\) be defined on a set \(D\subseteq\R^2\) and let \((a,b)\in D\). Then \(f(a,b)\) is the <em>absolute maximum value</em> of \(f\) on \(D\) if \(f(a,b)\ge f(x,y)\) for all \((x,y)\) in \(D\), and the <em>absolute minimum value</em> if \(f(a,b)\le f(x,y)\) for all \((x,y)\) in \(D\).</p>
 </div>
-<div class="pad short" id="st-14-7-11-pad"></div>
 <div class="box" id="st-14-7-12">
   <p><span class="name">Definition 14.7.12</span><span class="title">(Closed and bounded sets)</span> A <em>boundary point</em> of \(D\subseteq\R^2\) is a point \((a,b)\) such that every disk centered at \((a,b)\) contains both points of \(D\) and points not in \(D\). The set \(D\) is <em>closed</em> if it contains all of its boundary points, and <em>bounded</em> if it is contained in some disk. For example, \(\{x^2+y^2\le1\}\) is closed and bounded, while \(\{x^2+y^2&lt;1\}\) is bounded but not closed.</p>
 </div>
-<div class="pad short" id="st-14-7-12-pad"></div>
 <div class="box" id="st-14-7-13">
   <p><span class="name">Theorem 14.7.13</span><span class="title">(Extreme Value Theorem)</span> If \(f\) is continuous on a closed, bounded set \(D\subseteq\R^2\), then \(f\) attains an absolute maximum value \(f(x_1,y_1)\) and an absolute minimum value \(f(x_2,y_2)\) at some points \((x_1,y_1)\) and \((x_2,y_2)\) in \(D\).</p>
 </div>
-<div class="pad short" id="st-14-7-13-pad"></div>
 <div class="box" id="st-14-7-14">
   <p><span class="name">Proposition 14.7.14</span><span class="title">(Procedure for absolute extrema on a closed, bounded set)</span> Let \(f\) be continuous on a closed, bounded set \(D\).</p>
-  <ol>
-<li>Find the values of \(f\) at the critical points of \(f\) in \(D\).</li>
-<li>Find the extreme values of \(f\) on the boundary of \(D\).</li>
-<li>The largest value from steps 1 and 2 is the absolute maximum; the smallest is the absolute minimum.</li>
-</ol>
+  <ol><li>Find the values of \(f\) at the critical points of \(f\) in \(D\).</li><li>Find the extreme values of \(f\) on the boundary of \(D\).</li><li>The largest value from steps 1 and 2 is the absolute maximum; the smallest is the absolute minimum.</li></ol>
 </div>
-<div class="pad short" id="st-14-7-14-pad"></div>
 <div class="statement" id="ex-14-7-15">
   <p><span class="label">Example 14.7.15</span> Find the absolute extrema of \(f(x,y)=x^2-2xy+2y\) on the rectangle \(D=\{(x,y)\mid 0\le x\le3,\ 0\le y\le2\}\).</p>
 </div>
-<div class="fig" id="ex-14-7-15-fig">
-  <img src="fig/day03/rectangle.svg" alt="The rectangle D with sides L1 through L4 and the critical point (1,1).">
+<div class="fig" id="fig-3">
+  <div class="fig-row"><img src="fig/day03/rectangle.svg" alt="The rectangle D with sides L_1,\dots,L_4 and the critical point (1,1)." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 1.</b> The rectangle \(D\) with sides \(L_1,\dots,L_4\) and the critical point \((1,1)\).</p>
 </div>
 <div class="pad" id="ex-14-7-15-pad"></div>
 <details class="sol" id="ex-14-7-15-sol">
   <summary>Solution</summary>
   <p>\(f\) is a polynomial and \(D\) is closed and bounded, so both extrema exist.</p>
   <p><em>Critical points.</em> \(f_x=2x-2y=0\) and \(f_y=-2x+2=0\) give \((1,1)\), which is in \(D\); \(f(1,1)=1\).</p>
-  <p><em>Boundary.</em> Use the four sides in the figure.</p>
-  <ul>
-<li>\(L_1\) (\(y=0\)): \(f=x^2\), \(0\le x\le3\); ranges from \(0\) at \((0,0)\) to \(9\) at \((3,0)\).</li>
-<li>\(L_2\) (\(x=3\)): \(f=9-4y\), \(0\le y\le2\); decreases from \(9\) at \((3,0)\) to \(1\) at \((3,2)\).</li>
-<li>\(L_3\) (\(y=2\)): \(f=x^2-4x+4=(x-2)^2\), \(0\le x\le3\); minimum \(0\) at \((2,2)\), maximum \(4\) at \((0,2)\).</li>
-<li>\(L_4\) (\(x=0\)): \(f=2y\), \(0\le y\le2\); ranges from \(0\) to \(4\).</li>
-</ul>
+  <p><em>Boundary.</em> Use the four sides in Figure&nbsp;1.</p>
+  <ul><li>\(L_1\) (\(y=0\)): \(f=x^2\), \(0\le x\le3\); ranges from \(0\) at \((0,0)\) to \(9\) at \((3,0)\).</li><li>\(L_2\) (\(x=3\)): \(f=9-4y\), \(0\le y\le2\); decreases from \(9\) at \((3,0)\) to \(1\) at \((3,2)\).</li><li>\(L_3\) (\(y=2\)): \(f=x^2-4x+4=(x-2)^2\), \(0\le x\le3\); minimum \(0\) at \((2,2)\), maximum \(4\) at \((0,2)\).</li><li>\(L_4\) (\(x=0\)): \(f=2y\), \(0\le y\le2\); ranges from \(0\) to \(4\).</li></ul>
   <p><em>Compare.</em> The values found are \(1,0,9,1,0,4\). The absolute maximum is \(f(3,0)=9\); the absolute minimum is \(f(0,0)=f(2,2)=0\).</p>
 </details>
 <div class="cell" id="ex-14-7-15-c1">
@@ -352,19 +320,16 @@ show(S + B + crit + hi + lo)
 <div class="statement" id="ex-14-7-16">
   <p><span class="label">Example 14.7.16</span> Find the absolute extrema of \(f(x,y)=x^2+y^2-2x\) on the closed triangular region with vertices \((2,0)\), \((0,2)\), \((0,-2)\).</p>
 </div>
-<div class="fig" id="ex-14-7-16-fig">
-  <img src="fig/day03/triangle.svg" alt="The triangular region with vertices (2,0), (0,2), and (0,-2).">
+<div class="fig" id="fig-4">
+  <div class="fig-row"><img src="fig/day03/triangle.svg" alt="The triangular region; the interior critical point is red, the two maxima blue." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 2.</b> The triangular region; the interior critical point is red, the two maxima blue.</p>
 </div>
 <div class="pad" id="ex-14-7-16-pad"></div>
 <details class="sol" id="ex-14-7-16-sol">
   <summary>Solution</summary>
   <p><em>Critical points.</em> \(f_x=2x-2\), \(f_y=2y\) give \((1,0)\), which lies in the triangle (it is described by \(x\ge0,\ x+\abs{y}\le2\)). \(f(1,0)=-1\).</p>
-  <p><em>Boundary.</em> Three sides (the figure).</p>
-  <ul>
-<li>Left side \(x=0\), \(-2\le y\le2\): \(f=y^2\), ranging from \(0\) (at \((0,0)\)) to \(4\) (at \((0,\pm2)\)).</li>
-<li>Upper side \(y=2-x\), \(0\le x\le2\): \(f=x^2+(2-x)^2-2x=2x^2-6x+4\). Its vertex is at \(x=\tfrac32\) with value \(2\cdot\tfrac94-9+4=-\tfrac12\); the endpoint values are \(f(0,2)=4\) and \(f(2,0)=0\).</li>
-<li>Lower side \(y=x-2\): by the symmetry \(y\mapsto-y\) the values are the same: minimum \(-\tfrac12\) at \((\tfrac32,-\tfrac12)\), endpoint values \(4\) and \(0\).</li>
-</ul>
+  <p><em>Boundary.</em> Three sides (Figure&nbsp;2).</p>
+  <ul><li>Left side \(x=0\), \(-2\le y\le2\): \(f=y^2\), ranging from \(0\) (at \((0,0)\)) to \(4\) (at \((0,\pm2)\)).</li><li>Upper side \(y=2-x\), \(0\le x\le2\): \(f=x^2+(2-x)^2-2x=2x^2-6x+4\). Its vertex is at \(x=\tfrac32\) with value \(2\cdot\tfrac94-9+4=-\tfrac12\); the endpoint values are \(f(0,2)=4\) and \(f(2,0)=0\).</li><li>Lower side \(y=x-2\): by the symmetry \(y\mapsto-y\) the values are the same: minimum \(-\tfrac12\) at \((\tfrac32,-\tfrac12)\), endpoint values \(4\) and \(0\).</li></ul>
   <p><em>Compare.</em> Candidates: \(-1,\ 0,\ 4,\ -\tfrac12,\ 0\). The absolute maximum is \(4\), attained at \((0,\pm2)\); the absolute minimum is \(-1\), attained at \((1,0)\).</p>
 </details>
 <div class="cell" id="ex-14-7-16-c1">
@@ -390,7 +355,7 @@ show(S + B + lo + hi + side)
 </div>
 
 <!-- ============================================================ -->
-<h2 id="s148-lagrange-multipliers">14.8 Lagrange Multipliers</h2>
+<h2 id="h3">14.8 Lagrange Multipliers</h2>
 <div class="para" id="p3">
   <p>We now maximize or minimize a function \(f\) subject to a <em>constraint</em> (side condition) \(g=k\).</p>
 </div>
@@ -398,20 +363,15 @@ show(S + B + lo + hi + side)
   <p><span class="name">Theorem 14.8.1</span><span class="title">(Lagrange's condition, one constraint)</span> Let \(f\) and \(g\) be differentiable, and suppose \(f\) restricted to the level curve (or surface) \(g=k\) has an extreme value at a point \(P\), where \(\nabla g(P)\neq\zero\). Then there is a number \(\lambda\), the <em>Lagrange multiplier</em>, with
   \[\nabla f(P)=\lambda\,\nabla g(P).\]</p>
 </div>
-<div class="pad short" id="st-14-8-1-pad"></div>
 <div class="remark" id="r3">
   <p><span class="label">Remark.</span> Why: along any curve in \(g=k\) through \(P\), \(f\) has an extremum at \(P\), so \(\nabla f(P)\) is perpendicular to every tangent vector of the constraint; but \(\nabla g(P)\) is also perpendicular to them, hence the two gradients are parallel. Picture: the level curve of \(f\) with the extreme value just touches the constraint curve.</p>
 </div>
 <div class="box" id="st-14-8-2">
   <p><span class="name">Proposition 14.8.2</span><span class="title">(Method of Lagrange multipliers)</span> To find the maximum and minimum values of \(f(x,y,z)\) subject to \(g(x,y,z)=k\) (assuming these exist and \(\nabla g\ne\zero\) on the constraint):</p>
-  <ol>
-<li>Find all \(x,y,z,\lambda\) such that \(\nabla f(x,y,z)=\lambda\nabla g(x,y,z)\) and \(g(x,y,z)=k\). In components,
-    \[f_x=\lambda g_x,\quad f_y=\lambda g_y,\quad f_z=\lambda g_z,\quad g(x,y,z)=k.\]</li>
-<li>Evaluate \(f\) at every point \((x,y,z)\) found in step 1. The largest value is the maximum and the smallest is the minimum.</li>
-</ol>
+  <ol><li>Find all \(x,y,z,\lambda\) such that \(\nabla f(x,y,z)=\lambda\nabla g(x,y,z)\) and \(g(x,y,z)=k\). In components,
+    \[f_x=\lambda g_x,\quad f_y=\lambda g_y,\quad f_z=\lambda g_z,\quad g(x,y,z)=k.\]</li><li>Evaluate \(f\) at every point \((x,y,z)\) found in step 1. The largest value is the maximum and the smallest is the minimum.</li></ol>
   <p>For two variables the system is \(f_x=\lambda g_x\), \(f_y=\lambda g_y\), \(g(x,y)=k\): three equations in \(x,y,\lambda\).</p>
 </div>
-<div class="pad short" id="st-14-8-2-pad"></div>
 <div class="remark" id="r4">
   <p><span class="label">Remark.</span> We must find <em>all</em> solutions, including those with \(\lambda=0\) (these are critical points of \(f\) lying on the constraint). The value of \(\lambda\) itself is not needed. There is no universal recipe for solving the system; useful tricks are to solve each equation for \(\lambda\) (or for a variable in terms of \(\lambda\)) and equate, or to multiply equations by \(x,y,z\) to make left-hand sides match. Always check cases where a factor could be zero.</p>
 </div>
@@ -526,10 +486,7 @@ def _(c=slider(-3, 3, 0.1, default=0.5, label='c')):
 <details class="sol" id="ex-14-8-4-sol">
   <summary>Solution</summary>
   <p>With \(g=4x^2+y^2\): \(y=8x\lambda\), \(x=2y\lambda\), \(4x^2+y^2=8\). Substituting the second into the first, \(y=16\lambda^2y\). If \(y=0\), then \(x=0\) from the second equation, which violates the constraint. So \(y\ne0\) and \(\lambda^2=\tfrac1{16}\).</p>
-  <ul>
-<li>\(\lambda=\tfrac14\): \(y=2x\), so \(8x^2=8\), \(x=\pm1\): points \((1,2),(-1,-2)\), where \(f=2\).</li>
-<li>\(\lambda=-\tfrac14\): \(y=-2x\), again \(x=\pm1\): points \((1,-2),(-1,2)\), where \(f=-2\).</li>
-</ul>
+  <ul><li>\(\lambda=\tfrac14\): \(y=2x\), so \(8x^2=8\), \(x=\pm1\): points \((1,2),(-1,-2)\), where \(f=2\).</li><li>\(\lambda=-\tfrac14\): \(y=-2x\), again \(x=\pm1\): points \((1,-2),(-1,2)\), where \(f=-2\).</li></ul>
   <p>The maximum is \(2\) and the minimum is \(-2\).</p>
 </details>
 <div class="cell" id="ex-14-8-4-c2">
@@ -612,14 +569,11 @@ def _(d2=slider(0.5, 30, 0.5, default=6, label='d^2')):
   <summary>Solution</summary>
   <p>Use the procedure for absolute extrema. Interior critical points: \(f_x=2x=0\), \(f_y=4y=0\) gives \((0,0)\), with \(f=0\). On the boundary circle the values were found above by Lagrange multipliers: \(f(0,\pm1)=2\) and \(f(\pm1,0)=1\). Comparing, the maximum is \(2\) at \((0,\pm1)\) and the minimum is \(0\) at \((0,0)\).</p>
 </details>
-
-<!-- ============================================================ -->
-<h2 id="s148-two-constraints">14.8 Two constraints</h2>
+<h3 id="h4">Two constraints</h3>
 <div class="box" id="st-14-8-8">
   <p><span class="name">Theorem 14.8.8</span><span class="title">(Lagrange's condition, two constraints)</span> Suppose \(f(x,y,z)\) restricted to the curve of intersection of the surfaces \(g(x,y,z)=k\) and \(h(x,y,z)=c\) has an extreme value at \(P\), where \(\nabla g(P)\) and \(\nabla h(P)\) are nonzero and not parallel. Then there are numbers \(\lambda,\mu\) (Lagrange multipliers) with
   \[\nabla f(P)=\lambda\nabla g(P)+\mu\nabla h(P).\]</p>
 </div>
-<div class="pad short" id="st-14-8-8-pad"></div>
 <div class="remark" id="r5">
   <p><span class="label">Remark.</span> Why: \(\nabla f\) is perpendicular to the curve of intersection, as are \(\nabla g\) and \(\nabla h\); the vectors perpendicular to a curve in space form a plane spanned by \(\nabla g,\nabla h\).</p>
 </div>
@@ -628,7 +582,6 @@ def _(d2=slider(0.5, 30, 0.5, default=6, label='d^2')):
   \[f_x=\lambda g_x+\mu h_x,\quad f_y=\lambda g_y+\mu h_y,\quad f_z=\lambda g_z+\mu h_z,\quad g=k,\quad h=c,\]
   and compare the values of \(f\) at the solutions.</p>
 </div>
-<div class="pad short" id="st-14-8-9-pad"></div>
 <div class="statement" id="ex-14-8-10">
   <p><span class="label">Example 14.8.10</span> Find the maximum value of \(f(x,y,z)=x+2y+3z\) on the curve of intersection of the plane \(x-y+z=1\) and the cylinder \(x^2+y^2=1\).</p>
 </div>
