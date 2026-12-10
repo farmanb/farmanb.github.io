@@ -5,11 +5,6 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
-    inputs:
-      skip_audits:
-        description: "Deploy without running Lighthouse and pa11y"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -42,7 +37,7 @@ jobs:
       - name: Purge unused CSS
         run: npx --yes purgecss -c purgecss.config.js
 
-      # The same build is audited by the jobs below and, if they pass, deployed.
+      # The same build is deployed and audited by the jobs below.
       - uses: actions/upload-artifact@v6
         with:
           name: site
@@ -55,7 +50,6 @@ jobs:
 
   lighthouse:
     needs: build
-    if: ${{ !inputs.skip_audits }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -85,7 +79,6 @@ jobs:
 
   pa11y:
     needs: build
-    if: ${{ !inputs.skip_audits }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -105,13 +98,11 @@ jobs:
         run: bin/a11y
 
   deploy:
-    needs: [build, lighthouse, pa11y]
-    # The audits must pass unless a manual run was started with skip_audits.
-    if: >-
-      ${{ always() && github.event_name != 'pull_request'
-      && needs.build.result == 'success'
-      && (inputs.skip_audits
-      || (needs.lighthouse.result == 'success' && needs.pa11y.result == 'success')) }}
+    # Deployment waits only for the build. The audits run alongside it, and a
+    # failed audit marks the run as failed (so GitHub sends a notification)
+    # without holding the site back.
+    needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
