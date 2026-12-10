@@ -27,6 +27,8 @@
     .sagecell .CodeMirror { font-size: 17px; height: auto; }
     .sagecell .CodeMirror-scroll { max-height: none; }
     .sagecell_output { font-size: 17px; }
+    /* The editor's default line-number grey (#999) fails WCAG AA contrast. */
+    .sagecell .CodeMirror-linenumber { color: #595959 !important; }
   </style>
 </head>
 <body>
