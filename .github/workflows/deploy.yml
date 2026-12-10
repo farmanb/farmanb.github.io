@@ -5,6 +5,11 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      skip_audits:
+        description: "Deploy without running Lighthouse and pa11y"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -50,6 +55,7 @@ jobs:
 
   lighthouse:
     needs: build
+    if: ${{ !inputs.skip_audits }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -79,6 +85,7 @@ jobs:
 
   pa11y:
     needs: build
+    if: ${{ !inputs.skip_audits }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -99,7 +106,12 @@ jobs:
 
   deploy:
     needs: [build, lighthouse, pa11y]
-    if: github.event_name != 'pull_request'
+    # The audits must pass unless a manual run was started with skip_audits.
+    if: >-
+      ${{ always() && github.event_name != 'pull_request'
+      && needs.build.result == 'success'
+      && (inputs.skip_audits
+      || (needs.lighthouse.result == 'success' && needs.pa11y.result == 'success')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
