@@ -68,6 +68,15 @@ layout: default
       {% endif %}
     </p>
     {% endif %}
+    {% if info.notes %}
+    <p>
+      {% if info.notes_url_absolute %}
+      <a href="{{ info.notes }}">Notes</a>
+      {% else %}
+      <a href="{{ info.notes | relative_url }}">Notes</a>
+      {% endif %}
+    </p>
+    {% endif %}
   </div>
   {% endunless %}
 </div>

@@ -11,6 +11,8 @@
   syllabus_override_url_absolute: true
   schedule: 'https://www.blakefarman.phd/syllabus-2443-W27/schedule.html'
   schedule_url_absolute: true
+  notes: 'https://www.blakefarman.phd/notes-2443/'
+  notes_url_absolute: true
 - course_id: ag
   section_id: 4903
   year: 2026
